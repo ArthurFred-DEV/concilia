@@ -75,27 +75,33 @@ def _entry(entry, name):
 
 
 def _details(row: Result):
-    notes = " ".join(row.reasons) or "Os critérios de sugestão foram atendidos."
+    notes = escape(" ".join(row.reasons) or "Os critérios de sugestão foram atendidos.")
     metrics = ""
     if row.cost:
         cost = row.cost
         metrics = (
-            f'<p>Custo <b>{cost.total}</b> · Intervalo <b>{cost.days} d</b> · '
-            f'Descrições <b>{cost.similarity}%</b> · Referência comum '
-            f'<b>{"sim" if cost.same_ref else "não"}</b></p>'
+            f'<dl><div><dt>Custo</dt><dd>{cost.total} pts</dd></div>'
+            f'<div><dt>Intervalo</dt><dd>{cost.days} d</dd></div>'
+            f'<div><dt>Similaridade</dt><dd>{cost.similarity}%</dd></div>'
+            f'<div><dt>Referência comum</dt><dd>{"Sim" if cost.same_ref else "Não"}</dd></div></dl>'
         )
     refs = [
         f"{label} <b>{escape(entry.ref) if entry.ref else '—'}</b>"
         for label, entry in (("Ref. extrato", row.bank), ("Ref. razão", row.ledger))
         if entry
     ]
-    candidates = " · ".join(f"{escape(id_)} ({cost})" for id_, cost in row.options)
+    candidates = " · ".join(f"{escape(id_)} ({cost} pts)" for id_, cost in row.options)
     origin = "razão" if row.bank else "extrato"
     return f"""<div class="explain">
-        <strong>{notes}</strong>{metrics}
-        <p>{" · ".join(refs)}</p>
-        <p>Candidatos no {origin} e custos &nbsp; {candidates or "—"}</p>
+        <div><strong>{notes}</strong>{metrics}</div>
+        <div class="evidence"><p>{" · ".join(refs)}</p>
+        <p>Candidatos no {origin} e custos &nbsp; {candidates or "—"}</p></div>
       </div>"""
+
+
+def _contribution(row: Result):
+    """Signed contribution to statement minus ledger, including isolated entries."""
+    return (row.bank.cents if row.bank else 0) - (row.ledger.cents if row.ledger else 0)
 
 
 def _render_row(row):
@@ -103,12 +109,14 @@ def _render_row(row):
         f"{x.id} {x.description} {x.ref} {x.day:%d/%m/%Y} {money(x.cents)} {_numeric(x.cents)}"
         for x in (row.bank, row.ledger) if x
     )
+    link = "paired" if row.cost else "sem_par"
     csv_data = escape(csv_row(row).removesuffix("\r\n")).replace("\r", "&#13;")
     return f"""
-    <details class="line {row.status}" data-state="{row.status}"
+    <details class="line {row.status}" data-state="{row.status}" data-impact="{int(_contribution(row) != 0)}"
              data-search="{escape(searchable)}" data-csv="{csv_data}">
       <summary>
         {_entry(row.bank, "extrato")}
+        <svg class="pairing" aria-hidden="true"><use href="#{link}"/></svg>
         {_entry(row.ledger, "razão")}
         <div class="delta{' uneven' if row.delta else ''}">
           <small>Diferença</small>{money(row.delta)}
@@ -142,12 +150,21 @@ def render(rows, days, cents):
     period = f"{min(dates):%d/%m/%Y} – {max(dates):%d/%m/%Y}" if dates else "Sem datas"
     matched = info["sugerido"] + info["revisar"]
     percent = round(100 * matched / info["linhas_extrato"]) if info["linhas_extrato"] else 0
+    # Keep global totals independent of table filters and preserve integer cents.
+    net = info["total_extrato_centavos"] - info["total_razao_centavos"]
+    pairs_net = sum(row.delta for row in rows if row.delta is not None)
+    bank_only = sum(row.bank.cents for row in rows if row.bank and not row.ledger)
+    ledger_only = sum(row.ledger.cents for row in rows if row.ledger and not row.bank)
     template = Template(Path(__file__).with_name("report.html").read_text(encoding="utf-8"))
     return template.substitute(
         **info,
-        dias=days, tolerancia=money(cents), periodo=period,
+        dias=f"{days} dia" if days == 1 else f"{days} dias", tolerancia=money(cents), periodo=period,
         total_extrato=money(info["total_extrato_centavos"]),
         total_razao=money(info["total_razao_centavos"]),
+        liquido=money(net), diferenca_pares=money(pairs_net),
+        so_extrato=money(bank_only), so_razao=money(ledger_only),
+        impactos=sum(_contribution(row) != 0 for row in rows),
+        marcas=min(40, max(1, info["linhas_extrato"])),
         cobertura=percent, pares=matched, total=len(rows),
         linhas="".join(_render_row(row) for row in rows),
         cabecalho=escape(_csv_line(HEADER).strip()),

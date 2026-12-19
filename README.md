@@ -20,6 +20,10 @@ python -m concilia examples/extrato.csv examples/razao.csv --centavos 1 -o demo
 
 Abra `demo/index.html` no navegador. O exemplo usa **dados fictícios**. Dos 20 registros do extrato, 19 encontraram par. O relatório mostra 15 sugestões, quatro pares para revisar e dois registros isolados, um de cada arquivo.
 
+Em **Ver composição**, confira a diferença líquida de R$ 114,73. O par de serviços de nuvem contribui com R$ 0,01. O extrato inclui um rendimento de R$ 24,72 sem correspondente e o razão registra uma saída de R$ 90,00 ausente no extrato. Como o cálculo subtrai o total do razão, essa saída aumenta a diferença em R$ 90,00.
+
+Escolha **Ver só as diferenças** para isolar os três lançamentos. O filtro considera a contribuição de cada linha para a diferença líquida, mesmo quando os valores se compensam no total. A cobertura e os totais dos arquivos permanecem fixos. A busca e o CSV usam a seleção visível.
+
 1. Filtre por **Revisar** e procure `NUV-11`. O extrato e o razão diferem em um centavo.
 2. Troque a busca por `Arco`. Abra os pares para ver os candidatos de mesmo custo.
 3. Clique em **Exportar CSV** para salvar só as duas linhas selecionadas pelo filtro.

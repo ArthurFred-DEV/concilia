@@ -72,6 +72,26 @@ class ReportTests(unittest.TestCase):
         self.assertIn("Sem datas", html)
         self.assertIn("0%", html)
 
+    def test_statement_bridge_counts_only_rows_that_change_the_total(self):
+        rows = reconcile(read_csv(BANK), read_csv(LEDGER), days=3, cents=1)
+        html = render(rows, 3, 1)
+        self.assertEqual(html.count('data-impact="1"'), 3)
+        self.assertIn('Diferença líquida <b>R$ 114,73</b>', html)
+        self.assertIn('Diferença entre os pares</dt><dd>R$ 0,01', html)
+        self.assertIn('Apenas no extrato</dt><dd>R$ 24,72', html)
+        self.assertIn('Apenas no razão</dt><dd>−R$ 90,00', html)
+
+    def test_zero_orphan_and_cancelling_totals(self):
+        day = date(2026, 1, 1)
+        bank = [Entry("E0", day, "Zero", 0), Entry("E1", day, "A", 100, "A")]
+        ledger = [Entry("L1", day, "B", 100, "B")]
+        rows = reconcile(bank, ledger)
+        html = render(rows, 1, 0)
+        self.assertIn('Diferença líquida <b>R$ 0,00</b>', html)
+        self.assertEqual(html.count('data-impact="1"'), 2)
+        self.assertEqual(html.count('data-impact="0"'), 1)
+        self.assertIn('1 dia</b>', html)
+
     def test_money(self):
         self.assertEqual(money(-123456789), "−R$ 1.234.567,89")
         self.assertEqual(money(0), "R$ 0,00")

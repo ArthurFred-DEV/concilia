@@ -7,157 +7,197 @@
 <style>
   * {box-sizing:border-box}
   [hidden],summary::-webkit-details-marker {display:none!important}
-  :root {--ink:#163832;--body:#304d47;--quiet:#576f68;--border:#dfe6e2;--mint:#bbf5cb;
-         --columns: minmax(0,1fr) minmax(0,1fr) 106px 110px 16px}
-  body {background:#f4f6f3;color:var(--ink);font:15px/1.45 "Segoe UI",Arial,sans-serif;margin:0}
-  button,input {font:inherit;color:inherit}
+  :root {
+    --ink:#172f2d; --paper:#fff; --muted:#566b69; --edge:#dae3e0; --pine:#073f39;
+    --columns:minmax(0,1fr) 20px minmax(0,1fr) 108px 94px 16px;
+  }
+  body {margin:0;color:var(--ink);background:var(--paper);font:15px/1.45 "Segoe UI",system-ui,sans-serif;
+        font-variant-numeric:tabular-nums}
+  button,input {color:inherit;font:inherit}
   button,summary {cursor:pointer}
+  button {border:0;padding:0;background:none}
+  button:disabled {opacity:.55;cursor:default}
   summary {list-style:none}
-  :focus-visible {outline:3px solid #12816b;outline-offset:3px}
+  :focus-visible {outline:3px solid #24806b;outline-offset:3px}
   svg {width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;
        stroke-linecap:round;stroke-linejoin:round;flex:none}
   .symbols {position:absolute;width:0;height:0}
-  .wrapper {width:min(1184px,93%);margin:auto}
+  .wrapper {width:min(1240px,92%);margin:auto}
   .flex {display:flex;align-items:center;gap:10px}
   .between {justify-content:space-between}
-  header {background:#fff;border-bottom:1px solid var(--border)}
-  nav {height:70px}
-  .brand {font-weight:700;font-size:23px;letter-spacing:-1px}
-  .brand svg {height:34px;width:34px}
-  .privacy {font-size:13px;color:#43665b;gap:6px}
-  .privacy svg {color:#197450}
-  .intro {padding:33px 0 24px;flex-wrap:wrap}
-  h1 {font-size:clamp(30px,3.8vw,42px);line-height:1.17;letter-spacing:-1.65px;font-weight:600;
-      margin:0 0 11px}
-  .period {font-size:14px;color:var(--quiet);gap:8px}
-  #download {background:#134b3e;color:white;border:0;padding:13px 19px;font-size:14px;
-             font-weight:600;border-radius:9px}
-  #download:hover {background:#276856}
-  #download:disabled {opacity:.5;cursor:default}
-  .sheet {background:white;border:1px solid var(--border);border-radius:16px;
-          box-shadow:0 1px 3px #19362b05;overflow:hidden}
-  .metrics {display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:16px}
-  .metric {min-height:145px;display:flex;flex-direction:column;justify-content:center;
-           align-items:flex-start;padding:19px 23px}
-  .metric b {font-size:38px;letter-spacing:-1.5px;line-height:1.1;font-weight:600;margin:9px 0 5px}
-  .metric span,.coverage span {color:var(--quiet);font-size:13px}
-  .metric .flex {font-size:15px;font-weight:600;gap:8px}
-  .metric svg {width:24px;height:24px;background:var(--tone);color:var(--fg);
-               border-radius:8px;padding:4px}
-  .sugerido {--tone:#ddf6e9;--fg:#126340}
-  .revisar {--tone:#fff0ce;--fg:#835009}
-  .sem_par {--tone:#feebe6;--fg:#a33c2c}
-  .coverage {background:#103f35;color:white;padding:22px 25px;gap:22px;flex-direction:row;
-             align-items:center;justify-content:flex-start}
-  .coverage b {font-size:29px;line-height:1;letter-spacing:-1px;margin:0}
-  .coverage strong {display:block;font-weight:600;font-size:17px;margin-bottom:5px}
-  .coverage span {display:block;color:#c1d9cf;max-width:18ch}
-  .ring {width:94px;aspect-ratio:1;flex:none;display:grid;place-items:center;
-         background:conic-gradient(#a7f4b7 95%,#386358 0);border-radius:50%;padding:8px}
-  .ring b {display:grid;place-items:center;height:100%;width:100%;border-radius:50%;background:#103f35}
-  .rules {margin:14px 0 22px;color:var(--quiet);font-size:13px}
-  .rules summary {display:flex;align-items:center;gap:7px;padding:3px 0;flex-wrap:wrap}
-  .rules p {margin:6px 0;max-width:87ch}
-  .rules svg {width:16px;height:16px}
-  .rules .arrow {margin-left:auto}
-  .rules b {font-weight:600;color:var(--ink)}
-  .toolbar {padding:20px 24px;flex-wrap:wrap}
-  .filters {gap:6px;flex-wrap:wrap}
-  .filters button {font-weight:600;line-height:22px;color:#4b645d;padding:7px 13px;
-                   border:none;border-radius:8px;font-size:14px;background:none}
-  .filters button:hover {background:#f0f4f0}
-  .filters button[aria-pressed="true"] {background:#e3efe8;color:#144d38}
-  .filters span {margin-left:4px;opacity:.85;font-size:12px;font-variant-numeric:tabular-nums}
-  .search {font-size:14px;color:var(--quiet);padding:8px 12px;
-           border:1px solid #cfdad4;border-radius:9px;width:min(300px,100%)}
-  .search input {border:0;background:none;outline:0;min-width:0;width:100%}
-  .search:focus-within {box-shadow:0 0 0 2px #12816b}
-  .head,.line summary {display:grid;grid-template-columns:var(--columns);
-                       align-items:center;column-gap:25px;padding:15px 24px}
-  .head {background:#f8faf8;border-top:1px solid var(--border);padding-block:12px;
-         font-size:11px;letter-spacing:1.15px;color:var(--quiet);font-weight:600;text-transform:uppercase}
-  .line {border-top:1px solid #e6ece8}
-  .line summary {min-height:76px}
-  .line summary:hover,.line[open] {background:#f8fbf8}
-  .line summary:focus-visible {outline-offset:-3px}
-  .entry {display:grid;column-gap:12px;row-gap:3px;grid-template-columns:minmax(0,1fr) auto;
-          align-items:center;font-size:14px}
-  .desc {overflow-wrap:anywhere;font-weight:600}
-  .id {grid-column:1/-1;color:var(--quiet);font-size:12px}
-  .value,.delta {font-variant-numeric:tabular-nums;font-weight:500;letter-spacing:-.15px;
-                 align-self:center;color:var(--body);overflow-wrap:anywhere}
-  .value {grid-column:2;grid-row:1/3;max-width:15ch}
-  .delta,.diff {text-align:right;padding-right:8px}
-  .delta {font-size:14px;color:var(--quiet)}
-  .uneven {color:#904b04;font-weight:600}
-  .badge {display:inline-flex;align-items:center;justify-self:start;gap:5px;color:var(--fg);
-          background:var(--tone);font-size:12px;font-weight:600;padding:5px 10px;border-radius:20px}
-  .badge svg {height:15px;width:15px;stroke-width:2}
-  .arrow {color:#62776f;transition:transform .2s}
+  nav {height:68px}
+  .brand {color:var(--pine);font-size:24px;letter-spacing:-1px;font-weight:690}
+  .brand svg {height:34px;width:36px;color:#087155}
+  .actions {gap:23px}
+  .privacy {color:var(--muted);font-size:13px;gap:6px}
+  .privacy svg {width:16px}
+  #download {background:var(--pine);color:white;padding:11px 18px;font-size:14px;font-weight:600;border-radius:7px}
+  #download:enabled:hover {background:#0c624f}
+  .intro {position:relative;background:#093f39;color:white}
+  .engraving {position:absolute;inset:0;height:100%;width:100%;pointer-events:none}
+  .intro .wrapper {position:relative;padding:32px 0}
+  h1 {font:normal clamp(38px,4vw,58px)/1.12 Georgia,"Times New Roman",serif;letter-spacing:-.045em;margin:0 0 13px}
+  .period {color:#d0e3db;gap:8px;font-size:15px}
+  .coverage {width:clamp(252px,25vw,330px);color:#f4fff8;font-size:15px}
+  .coverage b {font-weight:600;letter-spacing:-1px;font-size:28px}
+  .coverage>span {color:#d0e3db;font-size:14px}
+  .meter {height:18px;margin:7px 0 10px;background:linear-gradient(90deg,#94e7bc 95%,#5f8579 0);
+          mask:linear-gradient(90deg,#000 calc(100% - 3px),transparent 0) 0 0/calc(100% / 20) 100%}
+  .totals {border-bottom:1px solid var(--edge)}
+  .totals summary {display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto;align-items:center;
+                   padding:23px 0;gap:clamp(16px,4vw,77px);color:var(--muted);font-size:14px}
+  .totals summary b {display:block;margin-top:4px;color:var(--ink);font:600 clamp(21px,1.8vw,26px)/1.25 "Segoe UI",system-ui,sans-serif;
+                     font-variant-numeric:tabular-nums;letter-spacing:-.65px;overflow-wrap:anywhere}
+  .totals summary i {font-size:25px;font-style:normal;color:#75958c}
+  .breakdown,#impact,#reset {color:#11654d;font-weight:600;font-size:14px}
+  .totals summary:hover .breakdown,#impact:enabled:hover,#reset:hover {text-decoration:underline;text-underline-offset:3px}
+  .arrow {color:var(--muted);transition:transform .16s}
   details[open]>summary .arrow {transform:rotate(180deg)}
-  .missing {font-style:italic;color:var(--quiet);display:block}
-  .explain {margin:2px 24px 17px;border-left:3px solid var(--fg);padding:3px 15px;
-            color:var(--body);font-size:14px;overflow-wrap:anywhere}
-  .explain p {margin:4px 0}
-  small {display:none}
-  #empty {text-align:center;color:var(--quiet);margin:50px 0}
-  footer {color:var(--quiet);font-size:13px;flex-wrap:wrap;padding:20px 0 45px}
-  @media(max-width:1050px) {
-    :root {--columns:minmax(0,1fr) minmax(0,1fr) 90px 101px 18px}
-    .metrics {gap:9px;grid-template-columns:1.4fr 1fr 1fr 1fr}
-    .metric {padding:16px}
-    .coverage {gap:12px}
-    .ring {width:80px}
-    .ring b {font-size:23px}
-    .toolbar,.head,.line summary {padding-inline:17px;column-gap:14px}
+  .composition {display:grid;grid-template-columns:1.1fr 1fr auto;align-items:center;gap:34px;
+                margin-bottom:20px;background:#eef6f2;padding:18px 22px;border-radius:7px;font-size:14px}
+  p,dl,dd {margin:0}
+  .composition p {margin-top:5px;color:var(--muted);max-width:56ch}
+  .composition dl div {display:flex;justify-content:space-between;gap:12px;padding:3px 0}
+  .composition dd {text-align:right;overflow-wrap:anywhere}
+  dd {font-weight:600}
+  #impact {border:1px solid #a7c3b8;padding:10px;border-radius:6px}
+  .rules {font-size:14px;color:var(--muted);margin:13px 0 20px}
+  .rules summary {display:flex;align-items:center;gap:10px;min-height:31px}
+  .rules b {font-weight:600;color:var(--ink)}
+  .rules summary span+span {margin-left:auto;font-weight:600;color:#11654d}
+  .rules p {margin:9px 0;max-width:88ch}
+  .toolbar {border-bottom:1px solid var(--edge);padding:0;flex-wrap:wrap;
+            position:sticky;top:0;z-index:1;background:var(--paper)}
+  .line, .selection {scroll-margin-top:66px}
+  #reset {white-space:nowrap}
+  .filters {gap:clamp(12px,2.1vw,36px)}
+  .filters button {position:relative;color:var(--muted);font-size:15px;font-weight:600;min-height:56px}
+  .filters span {margin-left:4px;background:#eef1ef;color:#3f544d;padding:2px 7px;border-radius:4px;font-size:12px}
+  .filters button[aria-pressed=true],.filters button:hover {color:#04644e}
+  .filters button[aria-pressed=true]:after {content:"";position:absolute;bottom:-1px;left:0;right:0;height:3px;background:#087155}
+  .filters button[aria-pressed=true] span {background:#d8f3e7;color:#04553f}
+  .search {font-size:14px;color:var(--muted);padding:8px 12px;margin-bottom:8px;
+           border:1px solid #c4d0cb;border-radius:7px;width:min(318px,100%)}
+  .search input {border:0;background:none;outline:0;min-width:0;width:100%;color:var(--ink)}
+  .search input::placeholder {color:#60726d}
+  .search:focus-within {box-shadow:0 0 0 2px #12816b}
+  .selection {padding:12px 14px;color:var(--pine);background:#def5eb;font-size:14px}
+  .head,.line summary {display:grid;grid-template-columns:var(--columns);align-items:center;column-gap:19px;padding:13px 14px}
+  .head {color:#516561;font-size:12px;font-weight:650;background:#f3f6f5;padding-block:12px}
+  .line {border-bottom:1px solid var(--edge)}
+  .line summary:hover,.line[open] {background:#f6f9f8}
+  .line summary:focus-visible {outline-offset:-3px}
+  .entry {display:grid;column-gap:10px;row-gap:3px;grid-template-columns:minmax(0,1fr) auto;
+          align-items:center;font-size:14px}
+  .desc,.id,.value,.delta,.explain {overflow-wrap:anywhere}
+  .desc {font-weight:600}
+  .id {color:var(--muted);font-size:12px;grid-column:1}
+  .value {grid-column:2;grid-row:1/3;font-weight:550;max-width:15ch}
+  .delta,.diff {text-align:right;padding-right:6px}
+  .delta {font-size:14px;color:var(--muted)}
+  .uneven {color:#8a4b02;font-weight:650}
+  .sugerido {--fg:#146b4b;--tone:#e2f6ed}
+  .revisar {--fg:#84540d;--tone:#fff1d0}
+  .sem_par {--fg:#a03b31;--tone:#ffece6}
+  .badge {display:flex;justify-self:start;align-items:center;gap:5px;color:var(--fg);
+          background:var(--tone);font-weight:600;font-size:12px;padding:4px 7px;border-radius:5px}
+  .badge svg {width:15px;height:15px}
+  .pairing {color:#95aaa3}
+  .sem_par .pairing {color:var(--fg)}
+  .missing {display:block;color:var(--muted);font-style:italic}
+  .explain {display:grid;grid-template-columns:1.35fr 1fr;align-items:center;gap:25px;
+            border-left:3px solid var(--fg);padding:14px 20px;margin:0 14px 16px;background:white;font-size:14px}
+  .explain strong {font-weight:600;color:var(--fg)}
+  .explain dl {display:flex;gap:clamp(12px,2.7vw,48px);margin-top:12px;flex-wrap:wrap}
+  .explain dt {font-size:12px;color:var(--muted);margin-bottom:2px}
+  .evidence p+p {margin-top:6px}
+  .entry small,.delta small {display:none}
+  #empty {text-align:center;color:var(--muted);margin:45px 0}
+  footer {color:var(--muted);font-size:13px;flex-wrap:wrap;padding:20px 0 45px}
+  @media(max-width:1080px) {
+    :root {--columns:minmax(0,1fr) 18px minmax(0,1fr) 87px 92px 17px}
+    .wrapper {width:94%}
+    .line summary,.head {column-gap:11px;padding-inline:9px}
     .entry {font-size:13px}
-    .search {width:235px}
+    .totals summary {gap:3vw}
+    .composition {grid-template-columns:1fr 1fr;gap:15px}
+    #impact {grid-column:1/-1;justify-self:start}
+    .search {width:280px}
   }
   @media(max-width:850px) {
-    .metrics {grid-template-columns:repeat(2,minmax(0,1fr))}
-    .metric {min-height:110px}
-    .metric b {font-size:30px}
-    .ring b {font-size:23px}
-    .search {width:100%}
-    .filters button {padding-inline:8px}
+    .totals summary {gap:14px;font-size:13px}
+    .totals summary b {font-size:18px}
+    .breakdown {font-size:13px;gap:5px}
+    .toolbar {flex-direction:column-reverse;align-items:stretch;gap:0;padding-top:6px}
+    .line,.selection {scroll-margin-top:113px}
+    .search {width:100%;margin:0}
+    .filters {gap:30px}
     .head {display:none}
-    .line summary {grid-template-columns:1fr auto 18px;gap:10px}
+    .line summary {grid-template-columns:1fr auto 18px;gap:10px;padding:15px 0}
     .entry {grid-column:1/-1;row-gap:1px;font-size:15px}
+    .entry+svg+.entry {padding-top:7px;border-top:1px dashed var(--edge)}
     .value {grid-row:1/4}
     .desc {grid-column:1}
-    .id {grid-column:1}
     .delta {text-align:left;display:flex;align-items:center;gap:8px}
-    small {font-size:10px;letter-spacing:1px;display:block;font-weight:600;
-           text-transform:uppercase;color:var(--quiet)}
-    .delta small {display:inline}
-    .explain {margin-inline:16px}
-    .rules summary {display:grid;grid-template-columns:16px auto 16px}
+    .entry small,.delta small {font-size:11px;letter-spacing:.65px;display:block;font-weight:600;
+                               text-transform:uppercase;color:var(--muted)}
+    .pairing {display:none}
+    .explain {grid-template-columns:1fr;gap:14px;padding:12px 14px;margin:0 4px 12px}
   }
-  @media(max-width:550px) {
+  @media(max-width:690px) {
+    .wrapper {width:90%}
     nav {height:60px}
-    .privacy {font-size:11px}
-    .intro {padding:22px 0 18px;gap:16px}
-    #download {padding:9px 15px}
-    .metrics {grid-template-columns:repeat(3,minmax(0,1fr))}
-    .metric {min-height:90px;padding:11px}
-    .metric .flex {font-size:13px;gap:4px;flex-wrap:wrap}
-    .metric span,.metric:not(.coverage) svg {display:none}
-    .metric b {margin-bottom:0}
-    .coverage {grid-column:1/-1;justify-content:center;gap:20px;padding:14px}
-    .coverage span {display:block;max-width:25ch}
-    .ring {width:74px}
-    .ring b {margin:0;font-size:22px}
-    .toolbar {padding:14px}
-    .filters {display:grid;grid-template-columns:1fr 1fr;width:100%;gap:3px}
-    .filters button {text-align:left}
+    .brand {font-size:21px;gap:6px}
+    .brand svg {width:29px}
+    .privacy {display:none}
+    #download {font-size:13px;padding:10px 12px;gap:6px}
+    .intro .wrapper {display:block;padding:22px 0}
+    h1 {font-size:clamp(31px,8.2vw,38px);margin-bottom:7px}
+    .period {font-size:13px}
+    .coverage {width:100%;margin-top:13px;font-size:14px}
+    .coverage b {font-size:21px}
+    .coverage>span {font-size:13px}
+    .meter {height:10px;margin:4px 0 6px}
+    .engraving {opacity:.45}
+    .totals summary {display:flex;flex-direction:column;align-items:stretch;gap:7px;padding:16px 0 10px}
+    .totals summary i {display:none}
+    .totals summary>span {display:flex;justify-content:space-between;align-items:center;gap:10px}
+    .totals summary b {font-size:16px;text-align:right;margin-top:0}
+    .totals summary span:nth-child(5) {border-top:1px dashed #c9d7d2;padding-top:7px;font-weight:650;color:var(--ink)}
+    .totals .breakdown {margin-top:5px}
+    .composition {grid-template-columns:1fr;padding:14px}
+    .composition dl div {font-size:13px}
+    .rules {font-size:13px;margin:8px 0 14px}
+    .rules summary {gap:6px}
+    .filters {justify-content:space-between;gap:4px}
+    .filters button {font-size:13px;min-height:46px}
+    .filters span {margin-left:0;font-size:11px;padding:1px 4px}
+    .search input {font-size:16px}
     .entry {font-size:14px}
     .value {max-width:13ch}
-    .search {font-size:16px}
+    .selection {font-size:13px;padding:10px}
+    .explain dl {display:grid;grid-template-columns:1fr 1fr}
+    footer {padding-bottom:28px}
   }
+  @media(max-width:379px) {
+    .rules summary>svg:first-child {display:none}
+    .filters button {font-size:12px}
+    .filters span {padding:0;background:none}
+    .filters button[aria-pressed=true] span {background:none}
+    .value {max-width:11ch}
+  }
+  @media(max-height:520px) {.toolbar {position:static}}
+  @media(prefers-reduced-motion:reduce) {.arrow {transition:none}}
   @media print {
-    #download,.toolbar,.arrow {display:none!important}
-    body {background:white;print-color-adjust:exact}
-    .line,.metric {break-inside:avoid}
+    #download,.toolbar,.arrow,#impact,#reset,.pairing {display:none!important}
+    body {print-color-adjust:exact}
+    .line,.composition {break-inside:avoid}
+    .intro .wrapper {padding-block:12px}
+    .entry small,.delta small {display:block}
+    .line summary {grid-template-columns:1fr 1fr auto auto;gap:12px}
+    .entry,.value {display:block;grid-column:auto}
+    .entry .id {display:block}
+    .head {display:none}
   }
 </style>
 <body>
@@ -172,62 +212,101 @@
     <path d="M10 6l2.5-2.5a3 3 0 0 1 4.2 4.2L14 10M6 10l-2.5 2.5a3 3 0 0 0 4.2 4.2L10 14M3 4l2 2m10 8 2 2M7 2l.5 2m5 12 .5 2"/>
   </symbol>
   <symbol id="arrow" viewBox="0 0 20 20"><path d="m5 8 5 5 5-5"/></symbol>
+  <symbol id="paired" viewBox="0 0 24 24">
+    <path d="m10 6 1-1a6 6 0 0 1 8 8l-1 1M6 10l-1 1a6 6 0 0 0 8 8l1-1M8 16l8-8"/>
+  </symbol>
 </svg>
 <header>
   <nav class="wrapper flex between">
     <div class="brand flex">
-      <svg viewBox="0 0 34 34" aria-hidden="true">
-        <rect width="34" height="34" rx="10" fill="#134b3e" stroke="none"/>
-        <path d="m8 17 6 6 12-12" stroke="#a8f5bc" stroke-width="3"/>
-        <path d="m8 10 6 6 5-5" stroke="white" stroke-width="3"/>
+      <svg viewBox="0 0 40 36" aria-hidden="true">
+        <path d="M16 4a14 14 0 0 0 0 28M24 4a14 14 0 0 1 0 28" stroke-width="3.5"/>
+        <path d="m13 17 5 5 9-10" stroke-width="3"/>
       </svg>Concilia
     </div>
-    <span class="privacy flex">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5Z M8 12l3 3 5-6"/>
-      </svg>Processado localmente
-    </span>
+    <div class="actions flex">
+      <span class="privacy flex">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3M12 14v3"/>
+        </svg>Processado localmente
+      </span>
+      <button class="flex" id="download" data-header="status;id_extrato;data_extrato;descricao_extrato;valor_extrato;referencia_extrato;id_razao;data_razao;descricao_razao;valor_razao;referencia_razao;diferenca;custo;empate_global;motivos" hidden title="Exportar os resultados visíveis">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+        <span>Exportar CSV<span id="visible-count"></span></span>
+      </button>
+    </div>
   </nav>
 </header>
-<main class="wrapper">
-  <section class="intro flex between">
-    <div>
-      <h1>Conciliação bancária</h1>
-      <div class="period flex">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M7 3v4m10-4v4"/>
-        </svg>03/11/2026 – 30/11/2026
+<main>
+  <section class="intro">
+    <svg class="engraving" viewBox="0 0 1200 176" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="fade">
+          <stop stop-color="#7bdcbb" stop-opacity=".07"/>
+          <stop offset=".38" stop-color="#7bdcbb" stop-opacity=".04"/>
+          <stop offset=".62" stop-color="#7bdcbb" stop-opacity=".48"/>
+          <stop offset=".83" stop-color="#7bdcbb" stop-opacity=".05"/>
+          <stop offset="1" stop-color="#7bdcbb" stop-opacity=".24"/>
+        </linearGradient>
+        <path id="curve" d="M-80 146C136 -120 322 410 560 120S910 390 1280 -56"/>
+        <g id="wave">
+          <use href="#curve"/><use href="#curve" y="5"/><use href="#curve" y="10"/><use href="#curve" y="15"/>
+        </g>
+        <g id="waves">
+          <use href="#wave"/><use href="#wave" y="20"/><use href="#wave" y="40"/><use href="#wave" y="60"/>
+          <use href="#wave" y="80"/><use href="#wave" y="100"/><use href="#wave" y="120"/>
+        </g>
+      </defs>
+      <g stroke="url(#fade)" stroke-width=".85">
+        <use href="#waves" y="-97"/>
+        <use href="#waves" transform="translate(-36 258) scale(1 -1)"/>
+      </g>
+    </svg>
+    <div class="wrapper flex between">
+      <div>
+        <h1>Conciliação bancária</h1>
+        <div class="period flex">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M7 3v4m10-4v4"/>
+          </svg>03/11/2026 – 30/11/2026
+        </div>
+      </div>
+      <div class="coverage">
+        <div class="flex between"><span>Cobertura do extrato</span><b>95%</b></div>
+        <div class="meter" aria-hidden="true"></div>
+        <span>19 de 20 lançamentos com par</span>
       </div>
     </div>
-    <button class="flex" id="download" data-header="status;id_extrato;data_extrato;descricao_extrato;valor_extrato;referencia_extrato;id_razao;data_razao;descricao_razao;valor_razao;referencia_razao;diferenca;custo;empate_global;motivos" hidden>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
-      Exportar CSV
-    </button>
   </section>
-  <section class="metrics" aria-label="Resumo">
-    <div class="metric sheet coverage">
-      <div class="ring"><b>95%</b></div>
-      <div><strong>Cobertura</strong><span>19 de 20 registros do extrato com par</span></div>
-    </div>
-    <div class="metric sheet sugerido">
-      <div class="flex"><svg aria-hidden="true"><use href="#sugerido"/></svg>Sugeridos</div>
-      <b>15</b><span>Pares com boa evidência</span>
-    </div>
-    <div class="metric sheet revisar">
-      <div class="flex"><svg aria-hidden="true"><use href="#revisar"/></svg>Revisar</div>
-      <b>4</b><span>Pares para conferir</span>
-    </div>
-    <div class="metric sheet sem_par">
-      <div class="flex"><svg aria-hidden="true"><use href="#sem_par"/></svg>Sem par</div>
-      <b>2</b><span>Registros isolados</span>
-    </div>
-  </section>
+  <div class="wrapper">
+    <details class="totals">
+      <summary>
+        <span>Extrato bancário <b>R$ 11.013,40</b></span>
+        <i aria-hidden="true">−</i>
+        <span>Livro razão <b>R$ 10.898,67</b></span>
+        <i aria-hidden="true">=</i>
+        <span>Diferença líquida <b>R$ 114,73</b></span>
+        <span class="breakdown flex">Ver composição <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></span>
+      </summary>
+      <div class="composition">
+        <div>
+          <strong>Origem da diferença</strong>
+          <p>Os totais incluem os dois arquivos completos. A diferença líquida é o total do extrato menos o total do razão, mesmo quando há filtros na tabela.</p>
+        </div>
+        <dl>
+          <div><dt>Diferença entre os pares</dt><dd>R$ 0,01</dd></div>
+          <div><dt>(+) Apenas no extrato</dt><dd>R$ 24,72</dd></div>
+          <div><dt>(−) Apenas no razão</dt><dd>−R$ 90,00</dd></div>
+        </dl>
+        <button id="impact" hidden>Ver só as diferenças (3)</button>
+      </div>
+    </details>
   <details class="rules">
     <summary>
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path d="M3 7h3m6 0h9M3 17h9m6 0h3"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/>
       </svg>
-      <span>Tolerâncias &nbsp; <b>3 dias</b> &nbsp;·&nbsp; <b>R$ 0,01</b> &nbsp; · &nbsp; Ver critérios</span>
+      <span>Tolerâncias &nbsp; <b>3 dias</b> &nbsp;·&nbsp; <b>R$ 0,01</b></span><span>Critérios</span>
       <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg>
     </summary>
     <p>O cálculo maximiza o número de pares e depois minimiza o custo total. Cada registro entra uma vez.
@@ -236,7 +315,7 @@
        mais um por ponto percentual de diferença entre os conjuntos de palavras.</p>
     <p>Revisar inclui empates entre soluções, escolhas locais mais caras, valores distintos, datas
        separadas por mais de um dia e similaridade inferior a 65% sem referência comum.</p>
-    <p>Extrato (20) <b>R$ 11.013,40</b> &nbsp;·&nbsp; Livro razão (20) <b>R$ 10.898,67</b></p>
+    <p>A cobertura inclui todos os pares, inclusive os que precisam de revisão. Os registros sem par podem vir de qualquer arquivo. A tabela usa um traço quando falta um valor para comparar.</p>
   </details>
   <section class="sheet" aria-label="Lançamentos">
     <div class="toolbar flex between" hidden>
@@ -250,15 +329,19 @@
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
         </svg>
-        <input type="search" placeholder="Buscar lançamentos" aria-label="Buscar lançamentos">
+        <input type="search" placeholder="Nome, valor ou referência" aria-label="Buscar lançamentos">
       </label>
     </div>
+    <div class="selection flex between" hidden>
+      <span>Apenas lançamentos que alteram a diferença líquida</span>
+      <button id="reset">Limpar filtro</button>
+    </div>
     <div class="head" aria-hidden="true">
-      <div>Extrato bancário</div><div>Livro razão</div><div class="diff">Diferença</div>
+      <div>Extrato bancário · 20</div><span></span><div>Livro razão · 20</div><div class="diff">Diferença</div>
       <div>Resultado</div>
     </div>
 
-    <details class="line sugerido" data-state="sugerido"
+    <details class="line sugerido" data-state="sugerido" data-impact="0"
              data-search="E-001 Pix • Estúdio Ipê PX0284 03/11/2026 R$ 3.240,00 3240,00 L-101 Estúdio Ipê • Projeto editorial PX0284 03/11/2026 R$ 3.240,00 3240,00" data-csv="sugerido;E-001;2026-11-03;Pix • Estúdio Ipê;3240,00;PX0284;L-101;2026-11-03;Estúdio Ipê • Projeto editorial;3240,00;PX0284;0,00;0;não;">
       <summary>
         <div class="entry">
@@ -267,6 +350,7 @@
           <span class="value">R$ 3.240,00</span>
           <span class="id">03/11/2026 · E-001</span>
         </div>
+        <svg class="pairing" aria-hidden="true"><use href="#paired"/></svg>
         <div class="entry">
           <small>razão</small>
           <div class="desc">Estúdio Ipê • Projeto editorial</div>
@@ -282,12 +366,12 @@
         <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg>
       </summary>
       <div class="explain">
-        <strong>Os critérios de sugestão foram atendidos.</strong><p>Custo <b>0</b> · Intervalo <b>0 d</b> · Descrições <b>40%</b> · Referência comum <b>sim</b></p>
-        <p>Ref. extrato <b>PX0284</b> · Ref. razão <b>PX0284</b></p>
-        <p>Candidatos no razão e custos &nbsp; L-101 (0)</p>
+        <div><strong>Os critérios de sugestão foram atendidos.</strong><dl><div><dt>Custo</dt><dd>0 pts</dd></div><div><dt>Intervalo</dt><dd>0 d</dd></div><div><dt>Similaridade</dt><dd>40%</dd></div><div><dt>Referência comum</dt><dd>Sim</dd></div></dl></div>
+        <div class="evidence"><p>Ref. extrato <b>PX0284</b> · Ref. razão <b>PX0284</b></p>
+        <p>Candidatos no razão e custos &nbsp; L-101 (0 pts)</p></div>
       </div>
     </details>
-    <details class="line revisar" data-state="revisar"
+    <details class="line revisar" data-state="revisar" data-impact="0"
              data-search="E-002 Papelaria Horizonte  03/11/2026 −R$ 187,90 -187,90 L-102 Papelaria Horizonte  05/11/2026 −R$ 187,90 -187,90" data-csv="revisar;E-002;2026-11-03;Papelaria Horizonte;-187,90;;L-102;2026-11-05;Papelaria Horizonte;-187,90;;0,00;120;não;Há mais de um dia entre os lançamentos.">
       <summary>
         <div class="entry">
@@ -296,6 +380,7 @@
           <span class="value">−R$ 187,90</span>
           <span class="id">03/11/2026 · E-002</span>
         </div>
+        <svg class="pairing" aria-hidden="true"><use href="#paired"/></svg>
         <div class="entry">
           <small>razão</small>
           <div class="desc">Papelaria Horizonte</div>
@@ -311,12 +396,12 @@
         <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg>
       </summary>
       <div class="explain">
-        <strong>Há mais de um dia entre os lançamentos.</strong><p>Custo <b>120</b> · Intervalo <b>2 d</b> · Descrições <b>100%</b> · Referência comum <b>não</b></p>
-        <p>Ref. extrato <b>—</b> · Ref. razão <b>—</b></p>
-        <p>Candidatos no razão e custos &nbsp; L-102 (120)</p>
+        <div><strong>Há mais de um dia entre os lançamentos.</strong><dl><div><dt>Custo</dt><dd>120 pts</dd></div><div><dt>Intervalo</dt><dd>2 d</dd></div><div><dt>Similaridade</dt><dd>100%</dd></div><div><dt>Referência comum</dt><dd>Não</dd></div></dl></div>
+        <div class="evidence"><p>Ref. extrato <b>—</b> · Ref. razão <b>—</b></p>
+        <p>Candidatos no razão e custos &nbsp; L-102 (120 pts)</p></div>
       </div>
     </details>
-    <details class="line sugerido" data-state="sugerido"
+    <details class="line sugerido" data-state="sugerido" data-impact="0"
              data-search="E-003 Tarifa de manutenção TAR-11 04/11/2026 −R$ 49,90 -49,90 L-103 Tarifa bancária mensal TAR-11 04/11/2026 −R$ 49,90 -49,90" data-csv="sugerido;E-003;2026-11-04;Tarifa de manutenção;-49,90;TAR-11;L-103;2026-11-04;Tarifa bancária mensal;-49,90;TAR-11;0,00;0;não;">
       <summary>
         <div class="entry">
@@ -325,6 +410,7 @@
           <span class="value">−R$ 49,90</span>
           <span class="id">04/11/2026 · E-003</span>
         </div>
+        <svg class="pairing" aria-hidden="true"><use href="#paired"/></svg>
         <div class="entry">
           <small>razão</small>
           <div class="desc">Tarifa bancária mensal</div>
@@ -340,12 +426,12 @@
         <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg>
       </summary>
       <div class="explain">
-        <strong>Os critérios de sugestão foram atendidos.</strong><p>Custo <b>0</b> · Intervalo <b>0 d</b> · Descrições <b>20%</b> · Referência comum <b>sim</b></p>
-        <p>Ref. extrato <b>TAR-11</b> · Ref. razão <b>TAR-11</b></p>
-        <p>Candidatos no razão e custos &nbsp; L-103 (0)</p>
+        <div><strong>Os critérios de sugestão foram atendidos.</strong><dl><div><dt>Custo</dt><dd>0 pts</dd></div><div><dt>Intervalo</dt><dd>0 d</dd></div><div><dt>Similaridade</dt><dd>20%</dd></div><div><dt>Referência comum</dt><dd>Sim</dd></div></dl></div>
+        <div class="evidence"><p>Ref. extrato <b>TAR-11</b> · Ref. razão <b>TAR-11</b></p>
+        <p>Candidatos no razão e custos &nbsp; L-103 (0 pts)</p></div>
       </div>
     </details>
-    <details class="line sugerido" data-state="sugerido"
+    <details class="line sugerido" data-state="sugerido" data-impact="0"
              data-search="E-004 Pix • Oficina Norte PX0441 05/11/2026 R$ 1.850,00 1850,00 L-105 Oficina Norte • Parcela A PX0441 05/11/2026 R$ 1.850,00 1850,00" data-csv="sugerido;E-004;2026-11-05;Pix • Oficina Norte;1850,00;PX0441;L-105;2026-11-05;Oficina Norte • Parcela A;1850,00;PX0441;0,00;0;não;">
       <summary>
         <div class="entry">
@@ -354,6 +440,7 @@
           <span class="value">R$ 1.850,00</span>
           <span class="id">05/11/2026 · E-004</span>
         </div>
+        <svg class="pairing" aria-hidden="true"><use href="#paired"/></svg>
         <div class="entry">
           <small>razão</small>
           <div class="desc">Oficina Norte • Parcela A</div>
@@ -369,12 +456,12 @@
         <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg>
       </summary>
       <div class="explain">
-        <strong>Os critérios de sugestão foram atendidos.</strong><p>Custo <b>0</b> · Intervalo <b>0 d</b> · Descrições <b>40%</b> · Referência comum <b>sim</b></p>
-        <p>Ref. extrato <b>PX0441</b> · Ref. razão <b>PX0441</b></p>
-        <p>Candidatos no razão e custos &nbsp; L-105 (0)</p>
+        <div><strong>Os critérios de sugestão foram atendidos.</strong><dl><div><dt>Custo</dt><dd>0 pts</dd></div><div><dt>Intervalo</dt><dd>0 d</dd></div><div><dt>Similaridade</dt><dd>40%</dd></div><div><dt>Referência comum</dt><dd>Sim</dd></div></dl></div>
+        <div class="evidence"><p>Ref. extrato <b>PX0441</b> · Ref. razão <b>PX0441</b></p>
+        <p>Candidatos no razão e custos &nbsp; L-105 (0 pts)</p></div>
       </div>
     </details>
-    <details class="line sugerido" data-state="sugerido"
+    <details class="line sugerido" data-state="sugerido" data-impact="0"
              data-search="E-005 Pix • Oficina Norte PX0442 05/11/2026 R$ 1.850,00 1850,00 L-104 Oficina Norte • Parcela B PX0442 05/11/2026 R$ 1.850,00 1850,00" data-csv="sugerido;E-005;2026-11-05;Pix • Oficina Norte;1850,00;PX0442;L-104;2026-11-05;Oficina Norte • Parcela B;1850,00;PX0442;0,00;0;não;">
       <summary>
         <div class="entry">
@@ -383,6 +470,7 @@
           <span class="value">R$ 1.850,00</span>
           <span class="id">05/11/2026 · E-005</span>
         </div>
+        <svg class="pairing" aria-hidden="true"><use href="#paired"/></svg>
         <div class="entry">
           <small>razão</small>
           <div class="desc">Oficina Norte • Parcela B</div>
@@ -398,12 +486,12 @@
         <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg>
       </summary>
       <div class="explain">
-        <strong>Os critérios de sugestão foram atendidos.</strong><p>Custo <b>0</b> · Intervalo <b>0 d</b> · Descrições <b>40%</b> · Referência comum <b>sim</b></p>
-        <p>Ref. extrato <b>PX0442</b> · Ref. razão <b>PX0442</b></p>
-        <p>Candidatos no razão e custos &nbsp; L-104 (0)</p>
+        <div><strong>Os critérios de sugestão foram atendidos.</strong><dl><div><dt>Custo</dt><dd>0 pts</dd></div><div><dt>Intervalo</dt><dd>0 d</dd></div><div><dt>Similaridade</dt><dd>40%</dd></div><div><dt>Referência comum</dt><dd>Sim</dd></div></dl></div>
+        <div class="evidence"><p>Ref. extrato <b>PX0442</b> · Ref. razão <b>PX0442</b></p>
+        <p>Candidatos no razão e custos &nbsp; L-104 (0 pts)</p></div>
       </div>
     </details>
-    <details class="line sugerido" data-state="sugerido"
+    <details class="line sugerido" data-state="sugerido" data-impact="0"
              data-search="E-006 Expresso Urbano  06/11/2026 −R$ 78,50 -78,50 L-106 Expresso Urbano  06/11/2026 −R$ 78,50 -78,50" data-csv="sugerido;E-006;2026-11-06;Expresso Urbano;-78,50;;L-106;2026-11-06;Expresso Urbano;-78,50;;0,00;100;não;">
       <summary>
         <div class="entry">
@@ -412,6 +500,7 @@
           <span class="value">−R$ 78,50</span>
           <span class="id">06/11/2026 · E-006</span>
         </div>
+        <svg class="pairing" aria-hidden="true"><use href="#paired"/></svg>
         <div class="entry">
           <small>razão</small>
           <div class="desc">Expresso Urbano</div>
@@ -427,12 +516,12 @@
         <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg>
       </summary>
       <div class="explain">
-        <strong>Os critérios de sugestão foram atendidos.</strong><p>Custo <b>100</b> · Intervalo <b>0 d</b> · Descrições <b>100%</b> · Referência comum <b>não</b></p>
-        <p>Ref. extrato <b>—</b> · Ref. razão <b>—</b></p>
-        <p>Candidatos no razão e custos &nbsp; L-106 (100)</p>
+        <div><strong>Os critérios de sugestão foram atendidos.</strong><dl><div><dt>Custo</dt><dd>100 pts</dd></div><div><dt>Intervalo</dt><dd>0 d</dd></div><div><dt>Similaridade</dt><dd>100%</dd></div><div><dt>Referência comum</dt><dd>Não</dd></div></dl></div>
+        <div class="evidence"><p>Ref. extrato <b>—</b> · Ref. razão <b>—</b></p>
+        <p>Candidatos no razão e custos &nbsp; L-106 (100 pts)</p></div>
       </div>
     </details>
-    <details class="line sugerido" data-state="sugerido"
+    <details class="line sugerido" data-state="sugerido" data-impact="0"
              data-search="E-007 Pagamento de aluguel AL-11 07/11/2026 −R$ 2.500,00 -2500,00 L-107 Aluguel do escritório AL-11 07/11/2026 −R$ 2.500,00 -2500,00" data-csv="sugerido;E-007;2026-11-07;Pagamento de aluguel;-2500,00;AL-11;L-107;2026-11-07;Aluguel do escritório;-2500,00;AL-11;0,00;0;não;">
       <summary>
         <div class="entry">
@@ -441,6 +530,7 @@
           <span class="value">−R$ 2.500,00</span>
           <span class="id">07/11/2026 · E-007</span>
         </div>
+        <svg class="pairing" aria-hidden="true"><use href="#paired"/></svg>
         <div class="entry">
           <small>razão</small>
           <div class="desc">Aluguel do escritório</div>
@@ -456,12 +546,12 @@
         <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg>
       </summary>
       <div class="explain">
-        <strong>Os critérios de sugestão foram atendidos.</strong><p>Custo <b>0</b> · Intervalo <b>0 d</b> · Descrições <b>20%</b> · Referência comum <b>sim</b></p>
-        <p>Ref. extrato <b>AL-11</b> · Ref. razão <b>AL-11</b></p>
-        <p>Candidatos no razão e custos &nbsp; L-107 (0)</p>
+        <div><strong>Os critérios de sugestão foram atendidos.</strong><dl><div><dt>Custo</dt><dd>0 pts</dd></div><div><dt>Intervalo</dt><dd>0 d</dd></div><div><dt>Similaridade</dt><dd>20%</dd></div><div><dt>Referência comum</dt><dd>Sim</dd></div></dl></div>
+        <div class="evidence"><p>Ref. extrato <b>AL-11</b> · Ref. razão <b>AL-11</b></p>
+        <p>Candidatos no razão e custos &nbsp; L-107 (0 pts)</p></div>
       </div>
     </details>
-    <details class="line sugerido" data-state="sugerido"
+    <details class="line sugerido" data-state="sugerido" data-impact="0"
              data-search="E-008 Pix • Ateliê Carmim PX0990 09/11/2026 R$ 680,00 680,00 L-108 Ateliê Carmim • Fotografia PX0990 09/11/2026 R$ 680,00 680,00" data-csv="sugerido;E-008;2026-11-09;Pix • Ateliê Carmim;680,00;PX0990;L-108;2026-11-09;Ateliê Carmim • Fotografia;680,00;PX0990;0,00;0;não;">
       <summary>
         <div class="entry">
@@ -470,6 +560,7 @@
           <span class="value">R$ 680,00</span>
           <span class="id">09/11/2026 · E-008</span>
         </div>
+        <svg class="pairing" aria-hidden="true"><use href="#paired"/></svg>
         <div class="entry">
           <small>razão</small>
           <div class="desc">Ateliê Carmim • Fotografia</div>
@@ -485,12 +576,12 @@
         <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg>
       </summary>
       <div class="explain">
-        <strong>Os critérios de sugestão foram atendidos.</strong><p>Custo <b>0</b> · Intervalo <b>0 d</b> · Descrições <b>50%</b> · Referência comum <b>sim</b></p>
-        <p>Ref. extrato <b>PX0990</b> · Ref. razão <b>PX0990</b></p>
-        <p>Candidatos no razão e custos &nbsp; L-108 (0)</p>
+        <div><strong>Os critérios de sugestão foram atendidos.</strong><dl><div><dt>Custo</dt><dd>0 pts</dd></div><div><dt>Intervalo</dt><dd>0 d</dd></div><div><dt>Similaridade</dt><dd>50%</dd></div><div><dt>Referência comum</dt><dd>Sim</dd></div></dl></div>
+        <div class="evidence"><p>Ref. extrato <b>PX0990</b> · Ref. razão <b>PX0990</b></p>
+        <p>Candidatos no razão e custos &nbsp; L-108 (0 pts)</p></div>
       </div>
     </details>
-    <details class="line sugerido" data-state="sugerido"
+    <details class="line sugerido" data-state="sugerido" data-impact="0"
              data-search="E-009 Pix • Ponto Azul PX1004 10/11/2026 R$ 1.224,90 1224,90 L-109 Ponto Azul • Identidade visual PX1004 10/11/2026 R$ 1.224,90 1224,90" data-csv="sugerido;E-009;2026-11-10;Pix • Ponto Azul;1224,90;PX1004;L-109;2026-11-10;Ponto Azul • Identidade visual;1224,90;PX1004;0,00;0;não;">
       <summary>
         <div class="entry">
@@ -499,6 +590,7 @@
           <span class="value">R$ 1.224,90</span>
           <span class="id">10/11/2026 · E-009</span>
         </div>
+        <svg class="pairing" aria-hidden="true"><use href="#paired"/></svg>
         <div class="entry">
           <small>razão</small>
           <div class="desc">Ponto Azul • Identidade visual</div>
@@ -514,12 +606,12 @@
         <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg>
       </summary>
       <div class="explain">
-        <strong>Os critérios de sugestão foram atendidos.</strong><p>Custo <b>0</b> · Intervalo <b>0 d</b> · Descrições <b>40%</b> · Referência comum <b>sim</b></p>
-        <p>Ref. extrato <b>PX1004</b> · Ref. razão <b>PX1004</b></p>
-        <p>Candidatos no razão e custos &nbsp; L-109 (0)</p>
+        <div><strong>Os critérios de sugestão foram atendidos.</strong><dl><div><dt>Custo</dt><dd>0 pts</dd></div><div><dt>Intervalo</dt><dd>0 d</dd></div><div><dt>Similaridade</dt><dd>40%</dd></div><div><dt>Referência comum</dt><dd>Sim</dd></div></dl></div>
+        <div class="evidence"><p>Ref. extrato <b>PX1004</b> · Ref. razão <b>PX1004</b></p>
+        <p>Candidatos no razão e custos &nbsp; L-109 (0 pts)</p></div>
       </div>
     </details>
-    <details class="line revisar" data-state="revisar"
+    <details class="line revisar" data-state="revisar" data-impact="1"
              data-search="E-010 Serviços de nuvem NUV-11 11/11/2026 −R$ 349,99 -349,99 L-110 Hospedagem de aplicações NUV-11 11/11/2026 −R$ 350,00 -350,00" data-csv="revisar;E-010;2026-11-11;Serviços de nuvem;-349,99;NUV-11;L-110;2026-11-11;Hospedagem de aplicações;-350,00;NUV-11;0,01;100;não;Os valores diferem dentro da tolerância.">
       <summary>
         <div class="entry">
@@ -528,6 +620,7 @@
           <span class="value">−R$ 349,99</span>
           <span class="id">11/11/2026 · E-010</span>
         </div>
+        <svg class="pairing" aria-hidden="true"><use href="#paired"/></svg>
         <div class="entry">
           <small>razão</small>
           <div class="desc">Hospedagem de aplicações</div>
@@ -543,12 +636,12 @@
         <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg>
       </summary>
       <div class="explain">
-        <strong>Os valores diferem dentro da tolerância.</strong><p>Custo <b>100</b> · Intervalo <b>0 d</b> · Descrições <b>20%</b> · Referência comum <b>sim</b></p>
-        <p>Ref. extrato <b>NUV-11</b> · Ref. razão <b>NUV-11</b></p>
-        <p>Candidatos no razão e custos &nbsp; L-110 (100)</p>
+        <div><strong>Os valores diferem dentro da tolerância.</strong><dl><div><dt>Custo</dt><dd>100 pts</dd></div><div><dt>Intervalo</dt><dd>0 d</dd></div><div><dt>Similaridade</dt><dd>20%</dd></div><div><dt>Referência comum</dt><dd>Sim</dd></div></dl></div>
+        <div class="evidence"><p>Ref. extrato <b>NUV-11</b> · Ref. razão <b>NUV-11</b></p>
+        <p>Candidatos no razão e custos &nbsp; L-110 (100 pts)</p></div>
       </div>
     </details>
-    <details class="line revisar" data-state="revisar"
+    <details class="line revisar" data-state="revisar" data-impact="0"
              data-search="E-011 TED • Cooperativa Arco  12/11/2026 R$ 490,00 490,00 L-111 TED Cooperativa Arco  12/11/2026 R$ 490,00 490,00" data-csv="revisar;E-011;2026-11-12;TED • Cooperativa Arco;490,00;;L-111;2026-11-12;TED Cooperativa Arco;490,00;;0,00;100;sim;Outro conjunto de pares tem a mesma cobertura e o mesmo custo total.">
       <summary>
         <div class="entry">
@@ -557,6 +650,7 @@
           <span class="value">R$ 490,00</span>
           <span class="id">12/11/2026 · E-011</span>
         </div>
+        <svg class="pairing" aria-hidden="true"><use href="#paired"/></svg>
         <div class="entry">
           <small>razão</small>
           <div class="desc">TED Cooperativa Arco</div>
@@ -572,12 +666,12 @@
         <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg>
       </summary>
       <div class="explain">
-        <strong>Outro conjunto de pares tem a mesma cobertura e o mesmo custo total.</strong><p>Custo <b>100</b> · Intervalo <b>0 d</b> · Descrições <b>100%</b> · Referência comum <b>não</b></p>
-        <p>Ref. extrato <b>—</b> · Ref. razão <b>—</b></p>
-        <p>Candidatos no razão e custos &nbsp; L-111 (100) · L-112 (100)</p>
+        <div><strong>Outro conjunto de pares tem a mesma cobertura e o mesmo custo total.</strong><dl><div><dt>Custo</dt><dd>100 pts</dd></div><div><dt>Intervalo</dt><dd>0 d</dd></div><div><dt>Similaridade</dt><dd>100%</dd></div><div><dt>Referência comum</dt><dd>Não</dd></div></dl></div>
+        <div class="evidence"><p>Ref. extrato <b>—</b> · Ref. razão <b>—</b></p>
+        <p>Candidatos no razão e custos &nbsp; L-111 (100 pts) · L-112 (100 pts)</p></div>
       </div>
     </details>
-    <details class="line revisar" data-state="revisar"
+    <details class="line revisar" data-state="revisar" data-impact="0"
              data-search="E-012 TED • Cooperativa Arco  13/11/2026 R$ 490,00 490,00 L-112 TED Cooperativa Arco  12/11/2026 R$ 490,00 490,00" data-csv="revisar;E-012;2026-11-13;TED • Cooperativa Arco;490,00;;L-112;2026-11-12;TED Cooperativa Arco;490,00;;0,00;110;sim;Outro conjunto de pares tem a mesma cobertura e o mesmo custo total.">
       <summary>
         <div class="entry">
@@ -586,6 +680,7 @@
           <span class="value">R$ 490,00</span>
           <span class="id">13/11/2026 · E-012</span>
         </div>
+        <svg class="pairing" aria-hidden="true"><use href="#paired"/></svg>
         <div class="entry">
           <small>razão</small>
           <div class="desc">TED Cooperativa Arco</div>
@@ -601,12 +696,12 @@
         <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg>
       </summary>
       <div class="explain">
-        <strong>Outro conjunto de pares tem a mesma cobertura e o mesmo custo total.</strong><p>Custo <b>110</b> · Intervalo <b>1 d</b> · Descrições <b>100%</b> · Referência comum <b>não</b></p>
-        <p>Ref. extrato <b>—</b> · Ref. razão <b>—</b></p>
-        <p>Candidatos no razão e custos &nbsp; L-111 (110) · L-112 (110)</p>
+        <div><strong>Outro conjunto de pares tem a mesma cobertura e o mesmo custo total.</strong><dl><div><dt>Custo</dt><dd>110 pts</dd></div><div><dt>Intervalo</dt><dd>1 d</dd></div><div><dt>Similaridade</dt><dd>100%</dd></div><div><dt>Referência comum</dt><dd>Não</dd></div></dl></div>
+        <div class="evidence"><p>Ref. extrato <b>—</b> · Ref. razão <b>—</b></p>
+        <p>Candidatos no razão e custos &nbsp; L-111 (110 pts) · L-112 (110 pts)</p></div>
       </div>
     </details>
-    <details class="line sem_par" data-state="sem_par"
+    <details class="line sem_par" data-state="sem_par" data-impact="1"
              data-search="E-013 Rendimento automático REN-11 16/11/2026 R$ 24,72 24,72" data-csv="sem_par;E-013;2026-11-16;Rendimento automático;24,72;REN-11;;;;;;;;não;Nenhum candidato passou pelos filtros de data, valor, sinal e referência.">
       <summary>
         <div class="entry">
@@ -615,6 +710,7 @@
           <span class="value">R$ 24,72</span>
           <span class="id">16/11/2026 · E-013</span>
         </div>
+        <svg class="pairing" aria-hidden="true"><use href="#sem_par"/></svg>
         <div class="entry missing">Sem registro no razão</div>
         <div class="delta">
           <small>Diferença</small>—
@@ -625,12 +721,12 @@
         <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg>
       </summary>
       <div class="explain">
-        <strong>Nenhum candidato passou pelos filtros de data, valor, sinal e referência.</strong>
-        <p>Ref. extrato <b>REN-11</b></p>
-        <p>Candidatos no razão e custos &nbsp; —</p>
+        <div><strong>Nenhum candidato passou pelos filtros de data, valor, sinal e referência.</strong></div>
+        <div class="evidence"><p>Ref. extrato <b>REN-11</b></p>
+        <p>Candidatos no razão e custos &nbsp; —</p></div>
       </div>
     </details>
-    <details class="line sugerido" data-state="sugerido"
+    <details class="line sugerido" data-state="sugerido" data-impact="0"
              data-search="E-014 Cartão • Café Aurora CAF-11 17/11/2026 −R$ 126,00 -126,00 L-114 Café Aurora • Reunião CAF-11 17/11/2026 −R$ 126,00 -126,00" data-csv="sugerido;E-014;2026-11-17;Cartão • Café Aurora;-126,00;CAF-11;L-114;2026-11-17;Café Aurora • Reunião;-126,00;CAF-11;0,00;0;não;">
       <summary>
         <div class="entry">
@@ -639,6 +735,7 @@
           <span class="value">−R$ 126,00</span>
           <span class="id">17/11/2026 · E-014</span>
         </div>
+        <svg class="pairing" aria-hidden="true"><use href="#paired"/></svg>
         <div class="entry">
           <small>razão</small>
           <div class="desc">Café Aurora • Reunião</div>
@@ -654,12 +751,12 @@
         <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg>
       </summary>
       <div class="explain">
-        <strong>Os critérios de sugestão foram atendidos.</strong><p>Custo <b>0</b> · Intervalo <b>0 d</b> · Descrições <b>50%</b> · Referência comum <b>sim</b></p>
-        <p>Ref. extrato <b>CAF-11</b> · Ref. razão <b>CAF-11</b></p>
-        <p>Candidatos no razão e custos &nbsp; L-114 (0)</p>
+        <div><strong>Os critérios de sugestão foram atendidos.</strong><dl><div><dt>Custo</dt><dd>0 pts</dd></div><div><dt>Intervalo</dt><dd>0 d</dd></div><div><dt>Similaridade</dt><dd>50%</dd></div><div><dt>Referência comum</dt><dd>Sim</dd></div></dl></div>
+        <div class="evidence"><p>Ref. extrato <b>CAF-11</b> · Ref. razão <b>CAF-11</b></p>
+        <p>Candidatos no razão e custos &nbsp; L-114 (0 pts)</p></div>
       </div>
     </details>
-    <details class="line sugerido" data-state="sugerido"
+    <details class="line sugerido" data-state="sugerido" data-impact="0"
              data-search="E-015 Sinal • Projeto Orla ORLA-1 18/11/2026 R$ 2.100,00 2100,00 L-115 Projeto Orla • Entrada ORLA-1 18/11/2026 R$ 2.100,00 2100,00" data-csv="sugerido;E-015;2026-11-18;Sinal • Projeto Orla;2100,00;ORLA-1;L-115;2026-11-18;Projeto Orla • Entrada;2100,00;ORLA-1;0,00;0;não;">
       <summary>
         <div class="entry">
@@ -668,6 +765,7 @@
           <span class="value">R$ 2.100,00</span>
           <span class="id">18/11/2026 · E-015</span>
         </div>
+        <svg class="pairing" aria-hidden="true"><use href="#paired"/></svg>
         <div class="entry">
           <small>razão</small>
           <div class="desc">Projeto Orla • Entrada</div>
@@ -683,12 +781,12 @@
         <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg>
       </summary>
       <div class="explain">
-        <strong>Os critérios de sugestão foram atendidos.</strong><p>Custo <b>0</b> · Intervalo <b>0 d</b> · Descrições <b>50%</b> · Referência comum <b>sim</b></p>
-        <p>Ref. extrato <b>ORLA-1</b> · Ref. razão <b>ORLA-1</b></p>
-        <p>Candidatos no razão e custos &nbsp; L-115 (0)</p>
+        <div><strong>Os critérios de sugestão foram atendidos.</strong><dl><div><dt>Custo</dt><dd>0 pts</dd></div><div><dt>Intervalo</dt><dd>0 d</dd></div><div><dt>Similaridade</dt><dd>50%</dd></div><div><dt>Referência comum</dt><dd>Sim</dd></div></dl></div>
+        <div class="evidence"><p>Ref. extrato <b>ORLA-1</b> · Ref. razão <b>ORLA-1</b></p>
+        <p>Candidatos no razão e custos &nbsp; L-115 (0 pts)</p></div>
       </div>
     </details>
-    <details class="line sugerido" data-state="sugerido"
+    <details class="line sugerido" data-state="sugerido" data-impact="0"
              data-search="E-016 Material de escritório MAT-03 19/11/2026 −R$ 487,20 -487,20 L-116 Compra de materiais MAT-03 19/11/2026 −R$ 487,20 -487,20" data-csv="sugerido;E-016;2026-11-19;Material de escritório;-487,20;MAT-03;L-116;2026-11-19;Compra de materiais;-487,20;MAT-03;0,00;0;não;">
       <summary>
         <div class="entry">
@@ -697,6 +795,7 @@
           <span class="value">−R$ 487,20</span>
           <span class="id">19/11/2026 · E-016</span>
         </div>
+        <svg class="pairing" aria-hidden="true"><use href="#paired"/></svg>
         <div class="entry">
           <small>razão</small>
           <div class="desc">Compra de materiais</div>
@@ -712,12 +811,12 @@
         <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg>
       </summary>
       <div class="explain">
-        <strong>Os critérios de sugestão foram atendidos.</strong><p>Custo <b>0</b> · Intervalo <b>0 d</b> · Descrições <b>20%</b> · Referência comum <b>sim</b></p>
-        <p>Ref. extrato <b>MAT-03</b> · Ref. razão <b>MAT-03</b></p>
-        <p>Candidatos no razão e custos &nbsp; L-116 (0)</p>
+        <div><strong>Os critérios de sugestão foram atendidos.</strong><dl><div><dt>Custo</dt><dd>0 pts</dd></div><div><dt>Intervalo</dt><dd>0 d</dd></div><div><dt>Similaridade</dt><dd>20%</dd></div><div><dt>Referência comum</dt><dd>Sim</dd></div></dl></div>
+        <div class="evidence"><p>Ref. extrato <b>MAT-03</b> · Ref. razão <b>MAT-03</b></p>
+        <p>Candidatos no razão e custos &nbsp; L-116 (0 pts)</p></div>
       </div>
     </details>
-    <details class="line sugerido" data-state="sugerido"
+    <details class="line sugerido" data-state="sugerido" data-impact="0"
              data-search="E-017 Pix • Studio Cobalto PX2305 23/11/2026 R$ 940,00 940,00 L-117 Studio Cobalto • Ilustração PX2305 23/11/2026 R$ 940,00 940,00" data-csv="sugerido;E-017;2026-11-23;Pix • Studio Cobalto;940,00;PX2305;L-117;2026-11-23;Studio Cobalto • Ilustração;940,00;PX2305;0,00;0;não;">
       <summary>
         <div class="entry">
@@ -726,6 +825,7 @@
           <span class="value">R$ 940,00</span>
           <span class="id">23/11/2026 · E-017</span>
         </div>
+        <svg class="pairing" aria-hidden="true"><use href="#paired"/></svg>
         <div class="entry">
           <small>razão</small>
           <div class="desc">Studio Cobalto • Ilustração</div>
@@ -741,12 +841,12 @@
         <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg>
       </summary>
       <div class="explain">
-        <strong>Os critérios de sugestão foram atendidos.</strong><p>Custo <b>0</b> · Intervalo <b>0 d</b> · Descrições <b>50%</b> · Referência comum <b>sim</b></p>
-        <p>Ref. extrato <b>PX2305</b> · Ref. razão <b>PX2305</b></p>
-        <p>Candidatos no razão e custos &nbsp; L-117 (0)</p>
+        <div><strong>Os critérios de sugestão foram atendidos.</strong><dl><div><dt>Custo</dt><dd>0 pts</dd></div><div><dt>Intervalo</dt><dd>0 d</dd></div><div><dt>Similaridade</dt><dd>50%</dd></div><div><dt>Referência comum</dt><dd>Sim</dd></div></dl></div>
+        <div class="evidence"><p>Ref. extrato <b>PX2305</b> · Ref. razão <b>PX2305</b></p>
+        <p>Candidatos no razão e custos &nbsp; L-117 (0 pts)</p></div>
       </div>
     </details>
-    <details class="line sugerido" data-state="sugerido"
+    <details class="line sugerido" data-state="sugerido" data-impact="0"
              data-search="E-018 Entrega local  24/11/2026 −R$ 68,00 -68,00 L-118 Entrega local  24/11/2026 −R$ 68,00 -68,00" data-csv="sugerido;E-018;2026-11-24;Entrega local;-68,00;;L-118;2026-11-24;Entrega local;-68,00;;0,00;100;não;">
       <summary>
         <div class="entry">
@@ -755,6 +855,7 @@
           <span class="value">−R$ 68,00</span>
           <span class="id">24/11/2026 · E-018</span>
         </div>
+        <svg class="pairing" aria-hidden="true"><use href="#paired"/></svg>
         <div class="entry">
           <small>razão</small>
           <div class="desc">Entrega local</div>
@@ -770,12 +871,12 @@
         <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg>
       </summary>
       <div class="explain">
-        <strong>Os critérios de sugestão foram atendidos.</strong><p>Custo <b>100</b> · Intervalo <b>0 d</b> · Descrições <b>100%</b> · Referência comum <b>não</b></p>
-        <p>Ref. extrato <b>—</b> · Ref. razão <b>—</b></p>
-        <p>Candidatos no razão e custos &nbsp; L-118 (100)</p>
+        <div><strong>Os critérios de sugestão foram atendidos.</strong><dl><div><dt>Custo</dt><dd>100 pts</dd></div><div><dt>Intervalo</dt><dd>0 d</dd></div><div><dt>Similaridade</dt><dd>100%</dd></div><div><dt>Referência comum</dt><dd>Não</dd></div></dl></div>
+        <div class="evidence"><p>Ref. extrato <b>—</b> · Ref. razão <b>—</b></p>
+        <p>Candidatos no razão e custos &nbsp; L-118 (100 pts)</p></div>
       </div>
     </details>
-    <details class="line sugerido" data-state="sugerido"
+    <details class="line sugerido" data-state="sugerido" data-impact="0"
              data-search="E-019 Fatura de energia EN-11 26/11/2026 −R$ 398,73 -398,73 L-119 Energia elétrica EN-11 26/11/2026 −R$ 398,73 -398,73" data-csv="sugerido;E-019;2026-11-26;Fatura de energia;-398,73;EN-11;L-119;2026-11-26;Energia elétrica;-398,73;EN-11;0,00;0;não;">
       <summary>
         <div class="entry">
@@ -784,6 +885,7 @@
           <span class="value">−R$ 398,73</span>
           <span class="id">26/11/2026 · E-019</span>
         </div>
+        <svg class="pairing" aria-hidden="true"><use href="#paired"/></svg>
         <div class="entry">
           <small>razão</small>
           <div class="desc">Energia elétrica</div>
@@ -799,12 +901,12 @@
         <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg>
       </summary>
       <div class="explain">
-        <strong>Os critérios de sugestão foram atendidos.</strong><p>Custo <b>0</b> · Intervalo <b>0 d</b> · Descrições <b>25%</b> · Referência comum <b>sim</b></p>
-        <p>Ref. extrato <b>EN-11</b> · Ref. razão <b>EN-11</b></p>
-        <p>Candidatos no razão e custos &nbsp; L-119 (0)</p>
+        <div><strong>Os critérios de sugestão foram atendidos.</strong><dl><div><dt>Custo</dt><dd>0 pts</dd></div><div><dt>Intervalo</dt><dd>0 d</dd></div><div><dt>Similaridade</dt><dd>25%</dd></div><div><dt>Referência comum</dt><dd>Sim</dd></div></dl></div>
+        <div class="evidence"><p>Ref. extrato <b>EN-11</b> · Ref. razão <b>EN-11</b></p>
+        <p>Candidatos no razão e custos &nbsp; L-119 (0 pts)</p></div>
       </div>
     </details>
-    <details class="line sugerido" data-state="sugerido"
+    <details class="line sugerido" data-state="sugerido" data-impact="0"
              data-search="E-020 Mensalidade • Vento Sul VEN-11 30/11/2026 R$ 2.370,00 2370,00 L-120 Vento Sul • Contrato mensal VEN-11 30/11/2026 R$ 2.370,00 2370,00" data-csv="sugerido;E-020;2026-11-30;Mensalidade • Vento Sul;2370,00;VEN-11;L-120;2026-11-30;Vento Sul • Contrato mensal;2370,00;VEN-11;0,00;0;não;">
       <summary>
         <div class="entry">
@@ -813,6 +915,7 @@
           <span class="value">R$ 2.370,00</span>
           <span class="id">30/11/2026 · E-020</span>
         </div>
+        <svg class="pairing" aria-hidden="true"><use href="#paired"/></svg>
         <div class="entry">
           <small>razão</small>
           <div class="desc">Vento Sul • Contrato mensal</div>
@@ -828,15 +931,16 @@
         <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg>
       </summary>
       <div class="explain">
-        <strong>Os critérios de sugestão foram atendidos.</strong><p>Custo <b>0</b> · Intervalo <b>0 d</b> · Descrições <b>40%</b> · Referência comum <b>sim</b></p>
-        <p>Ref. extrato <b>VEN-11</b> · Ref. razão <b>VEN-11</b></p>
-        <p>Candidatos no razão e custos &nbsp; L-120 (0)</p>
+        <div><strong>Os critérios de sugestão foram atendidos.</strong><dl><div><dt>Custo</dt><dd>0 pts</dd></div><div><dt>Intervalo</dt><dd>0 d</dd></div><div><dt>Similaridade</dt><dd>40%</dd></div><div><dt>Referência comum</dt><dd>Sim</dd></div></dl></div>
+        <div class="evidence"><p>Ref. extrato <b>VEN-11</b> · Ref. razão <b>VEN-11</b></p>
+        <p>Candidatos no razão e custos &nbsp; L-120 (0 pts)</p></div>
       </div>
     </details>
-    <details class="line sem_par" data-state="sem_par"
+    <details class="line sem_par" data-state="sem_par" data-impact="1"
              data-search="L-113 Taxa de impressão  13/11/2026 −R$ 90,00 -90,00" data-csv="sem_par;;;;;;L-113;2026-11-13;Taxa de impressão;-90,00;;;;não;Nenhum candidato passou pelos filtros de data, valor, sinal e referência.">
       <summary>
         <div class="entry missing">Sem registro no extrato</div>
+        <svg class="pairing" aria-hidden="true"><use href="#sem_par"/></svg>
         <div class="entry">
           <small>razão</small>
           <div class="desc">Taxa de impressão</div>
@@ -852,9 +956,9 @@
         <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg>
       </summary>
       <div class="explain">
-        <strong>Nenhum candidato passou pelos filtros de data, valor, sinal e referência.</strong>
-        <p>Ref. razão <b>—</b></p>
-        <p>Candidatos no extrato e custos &nbsp; —</p>
+        <div><strong>Nenhum candidato passou pelos filtros de data, valor, sinal e referência.</strong></div>
+        <div class="evidence"><p>Ref. razão <b>—</b></p>
+        <p>Candidatos no extrato e custos &nbsp; —</p></div>
       </div>
     </details>
     <p id="empty" hidden>Nenhum lançamento encontrado.</p>
@@ -863,12 +967,15 @@
     <span id="count" role="status">21 resultados</span>
     <span>Abra um registro para conferir a decisão. Nenhum lançamento foi alterado.</span>
   </footer>
+  </div>
 </main>
 <script>
   const lines = Array.from(document.querySelectorAll(".line"));
   const buttons = document.querySelectorAll(".filters button");
   const field = document.querySelector("input");
   const download = document.querySelector("#download");
+  const impact = document.querySelector("#impact");
+  const selection = document.querySelector(".selection");
   const clean = text => text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   const terms = lines.map(line => clean(line.dataset.search));
   let statusFilter = "";
@@ -876,20 +983,37 @@
     const query = clean(field.value.trim());
     let found = 0;
     lines.forEach((line, i) => {
-      line.hidden = (statusFilter !== "" && line.dataset.state !== statusFilter)
-                    || !terms[i].includes(query);
+      const matches = statusFilter === "impact"
+        ? line.dataset.impact === "1"
+        : !statusFilter || line.dataset.state === statusFilter;
+      line.hidden = !matches || !terms[i].includes(query);
       if (!line.hidden) found++;
     });
     document.querySelector("#empty").hidden = found > 0;
     document.querySelector("#count").textContent = found + " de " + lines.length + " resultados";
+    document.querySelector("#visible-count").textContent = found === lines.length ? "" : " (" + found + ")";
     download.disabled = found === 0;
+    download.title = "Exportar " + found + " de " + lines.length + " resultados";
   };
   field.addEventListener("input", filter);
-  buttons.forEach(button => button.addEventListener("click", () => {
-    buttons.forEach(other => other.setAttribute("aria-pressed", String(button === other)));
-    statusFilter = button.dataset.filter;
+  const apply = state => {
+    statusFilter = state;
+    buttons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.filter === state)));
+    selection.hidden = state !== "impact";
     filter();
-  }));
+  };
+  buttons.forEach(button => button.addEventListener("click", () => apply(button.dataset.filter)));
+  document.querySelector("#reset").addEventListener("click", () => {
+    apply("");
+    buttons[0].focus();
+  });
+  impact.hidden = false;
+  impact.disabled = !lines.some(line => line.dataset.impact === "1");
+  impact.addEventListener("click", () => {
+    field.value = "";
+    apply("impact");
+    document.querySelector("#reset").focus();
+  });
   download.addEventListener("click", () => {
     const rows = lines.filter(line => !line.hidden).map(line => line.dataset.csv);
     const content = "\uFEFF" + [download.dataset.header, ...rows, ""].join("\r\n");
